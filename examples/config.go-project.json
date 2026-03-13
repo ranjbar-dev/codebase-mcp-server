@@ -1,0 +1,63 @@
+{
+  "_comment": "Example config for Go microservice projects",
+  "project": {
+    "name": "my-go-service",
+    "root": ".",
+    "description": "Go microservice backend"
+  },
+
+  "indexer": {
+    "extensions": [".go", ".sql", ".yaml", ".yml"],
+    "ignore": [
+      "vendor",
+      ".git",
+      "*.pb.go",
+      "*_mock.go",
+      ".claude-memory"
+    ],
+    "max_file_size_kb": 500,
+    "chunk_overlap_lines": 5
+  },
+
+  "chunker": {
+    "go": {
+      "enabled": true,
+      "include_types": ["function", "method", "struct", "interface"]
+    },
+    "typescript": { "enabled": false },
+    "javascript": { "enabled": false },
+    "vue": { "enabled": false },
+    "react": { "enabled": false },
+    "html": { "enabled": false },
+    "generic": {
+      "enabled": true,
+      "block_size_lines": 60
+    }
+  },
+
+  "embedding": {
+    "provider": "ollama",
+    "ollama": {
+      "base_url": "http://localhost:11434",
+      "model": "nomic-embed-text",
+      "batch_size": 32,
+      "timeout_seconds": 30
+    }
+  },
+
+  "database": {
+    "path": ".claude-memory/lance_db",
+    "table_name": "codebase"
+  },
+
+  "mcp_server": {
+    "default_results": 5,
+    "max_results": 20,
+    "min_score_threshold": 0.0
+  },
+
+  "watcher": {
+    "debounce_seconds": 3,
+    "ignore_patterns": ["*.swp", "*.tmp"]
+  }
+}

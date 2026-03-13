@@ -1,0 +1,85 @@
+{
+  "_comment": "Example config for mixed Go backend + Nuxt/Vue frontend projects",
+  "project": {
+    "name": "my-fullstack-project",
+    "root": ".",
+    "description": "Go backend API + Nuxt/Vue frontend"
+  },
+
+  "indexer": {
+    "extensions": [".go", ".ts", ".js", ".vue", ".jsx", ".tsx", ".html", ".sql"],
+    "ignore": [
+      "vendor",
+      "node_modules",
+      ".git",
+      "dist",
+      "build",
+      ".nuxt",
+      ".output",
+      "*.pb.go",
+      "*_mock.go",
+      "*.min.js",
+      "*.generated.*",
+      ".claude-memory"
+    ],
+    "max_file_size_kb": 500,
+    "chunk_overlap_lines": 5
+  },
+
+  "chunker": {
+    "go": {
+      "enabled": true,
+      "include_types": ["function", "method", "struct", "interface"]
+    },
+    "typescript": {
+      "enabled": true,
+      "include_types": ["function", "class", "arrow", "export"]
+    },
+    "javascript": {
+      "enabled": true,
+      "include_types": ["function", "class", "arrow", "export"]
+    },
+    "vue": {
+      "enabled": true,
+      "include_blocks": ["script", "template", "style"]
+    },
+    "react": {
+      "enabled": true,
+      "include_types": ["component", "hook", "export"]
+    },
+    "html": {
+      "enabled": true,
+      "include_types": ["script", "section"]
+    },
+    "generic": {
+      "enabled": true,
+      "block_size_lines": 80
+    }
+  },
+
+  "embedding": {
+    "provider": "ollama",
+    "ollama": {
+      "base_url": "http://localhost:11434",
+      "model": "nomic-embed-text",
+      "batch_size": 32,
+      "timeout_seconds": 30
+    }
+  },
+
+  "database": {
+    "path": ".claude-memory/lance_db",
+    "table_name": "codebase"
+  },
+
+  "mcp_server": {
+    "default_results": 5,
+    "max_results": 20,
+    "min_score_threshold": 0.0
+  },
+
+  "watcher": {
+    "debounce_seconds": 5,
+    "ignore_patterns": ["*.swp", "*.tmp", ".DS_Store"]
+  }
+}

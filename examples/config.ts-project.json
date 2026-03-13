@@ -1,0 +1,75 @@
+{
+  "_comment": "Example config for TypeScript/Node.js projects",
+  "project": {
+    "name": "my-ts-project",
+    "root": ".",
+    "description": "TypeScript Node.js application"
+  },
+
+  "indexer": {
+    "extensions": [".ts", ".js", ".jsx", ".tsx", ".html"],
+    "ignore": [
+      "node_modules",
+      ".git",
+      "dist",
+      "build",
+      "coverage",
+      "*.min.js",
+      "*.d.ts",
+      ".claude-memory"
+    ],
+    "max_file_size_kb": 300,
+    "chunk_overlap_lines": 5
+  },
+
+  "chunker": {
+    "go": { "enabled": false },
+    "typescript": {
+      "enabled": true,
+      "include_types": ["function", "class", "arrow", "export"]
+    },
+    "javascript": {
+      "enabled": true,
+      "include_types": ["function", "class", "arrow", "export"]
+    },
+    "vue": { "enabled": false },
+    "react": {
+      "enabled": true,
+      "include_types": ["component", "hook", "export"]
+    },
+    "html": {
+      "enabled": true,
+      "include_types": ["script", "section"]
+    },
+    "generic": {
+      "enabled": true,
+      "block_size_lines": 80
+    }
+  },
+
+  "embedding": {
+    "provider": "ollama",
+    "ollama": {
+      "base_url": "http://localhost:11434",
+      "model": "nomic-embed-text",
+      "batch_size": 32,
+      "timeout_seconds": 30
+    }
+  },
+
+  "database": {
+    "path": ".claude-memory/lance_db",
+    "table_name": "codebase"
+  },
+
+  "mcp_server": {
+    "default_results": 5,
+    "max_results": 20,
+    "min_score_threshold": 0.0
+  },
+
+  "watcher": {
+    "debounce_seconds": 5,
+    "ignore_patterns": ["*.swp", "*.tmp", ".DS_Store"]
+  }
+}
